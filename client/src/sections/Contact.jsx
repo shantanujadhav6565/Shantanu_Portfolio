@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -13,6 +12,16 @@ import {
 
 import "../styles/contact.css";
 
+// =====================================
+// BACKEND API URL
+// =====================================
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+// =====================================
+// CONTACT COMPONENT
+// =====================================
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -21,10 +30,15 @@ function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
+
   const [status, setStatus] = useState({
     type: "",
     message: "",
   });
+
+  // =====================================
+  // HANDLE INPUT CHANGE
+  // =====================================
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -35,9 +49,16 @@ function Contact() {
     }));
 
     if (status.message) {
-      setStatus({ type: "", message: "" });
+      setStatus({
+        type: "",
+        message: "",
+      });
     }
   };
+
+  // =====================================
+  // HANDLE FORM SUBMIT
+  // =====================================
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -45,21 +66,30 @@ function Contact() {
     if (loading) return;
 
     setLoading(true);
-    setStatus({ type: "", message: "" });
+
+    setStatus({
+      type: "",
+      message: "",
+    });
 
     try {
-      const response = await fetch(
-        "http://localhost:3000/api/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      if (!API_URL) {
+        throw new Error(
+          "Server configuration is missing. Please try again later."
+        );
+      }
 
-      const data = await response.json();
+      const response = await fetch(`${API_URL}/api/contact`, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(
@@ -89,6 +119,10 @@ function Contact() {
     }
   };
 
+  // =====================================
+  // CONTACT DETAILS
+  // =====================================
+
   const contactDetails = [
     {
       icon: <FiMail />,
@@ -116,6 +150,10 @@ function Contact() {
     },
   ];
 
+  // =====================================
+  // SOCIAL LINKS
+  // =====================================
+
   const socials = [
     {
       name: "GitHub",
@@ -139,6 +177,10 @@ function Contact() {
     },
   ];
 
+  // =====================================
+  // JSX
+  // =====================================
+
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
@@ -150,7 +192,10 @@ function Contact() {
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+          }}
         >
           <span className="contact-subtitle">
             GET IN TOUCH
@@ -177,7 +222,10 @@ function Contact() {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+            }}
           >
             <span className="contact-small-title">
               LET'S CONNECT
@@ -255,7 +303,10 @@ function Contact() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+            }}
           >
             <div className="contact-form-heading">
               <h3>Send Me a Message</h3>
@@ -266,6 +317,9 @@ function Contact() {
               className="contact-form"
               onSubmit={handleSubmit}
             >
+
+              {/* NAME */}
+
               <div className="contact-input-group">
                 <label htmlFor="contact-name">
                   Your Name
@@ -283,6 +337,8 @@ function Contact() {
                 />
               </div>
 
+              {/* EMAIL */}
+
               <div className="contact-input-group">
                 <label htmlFor="contact-email">
                   Your Email
@@ -299,6 +355,8 @@ function Contact() {
                   required
                 />
               </div>
+
+              {/* MESSAGE */}
 
               <div className="contact-input-group">
                 <label htmlFor="contact-message">
@@ -329,6 +387,8 @@ function Contact() {
                 </p>
               )}
 
+              {/* SUBMIT BUTTON */}
+
               <button
                 type="submit"
                 className="contact-submit-btn"
@@ -337,9 +397,9 @@ function Contact() {
                 {loading ? "Sending..." : "Send Message"}
                 <FiSend />
               </button>
+
             </form>
           </motion.div>
-
         </div>
 
         {/* BOTTOM NOTE */}

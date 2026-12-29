@@ -23,10 +23,6 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const app = express();
 
-// =====================================
-// TRUST RENDER PROXY
-// =====================================
-
 app.set("trust proxy", 1);
 
 // =====================================
@@ -41,39 +37,32 @@ app.use(helmet());
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  "https://shantanu-portfolio-6565.vercel.app",
+  "https://shantanu-portfolio-bugf9zxfa-student-4600.vercel.app",
   "http://localhost:5173",
 ].filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests without an Origin header
-      // (health checks, server-to-server requests)
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
 
-      return callback(
-        new Error("Not allowed by CORS")
-      );
-    },
+    console.error("Blocked CORS origin:", origin);
 
-    credentials: true,
+    return callback(new Error("Not allowed by CORS"));
+  },
 
-    methods: [
-      "GET",
-      "POST",
-      "PATCH",
-      "DELETE",
-      "OPTIONS",
-    ],
+  credentials: true,
 
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-    ],
-  })
-);
+  methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+
+  allowedHeaders: ["Content-Type", "Authorization"],
+
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
 
 // =====================================
 // BODY PARSER
@@ -99,9 +88,7 @@ app.use(cookieParser());
 // =====================================
 
 app.get("/", (req, res) => {
-  res.status(200).send(
-    "Portfolio Backend API is running."
-  );
+  res.status(200).send("Portfolio Backend API is running.");
 });
 
 // =====================================
@@ -153,7 +140,7 @@ app.use((error, req, res, next) => {
     });
   }
 
-  res.status(500).json({
+  return res.status(500).json({
     success: false,
     message: "Internal server error.",
   });
@@ -165,30 +152,17 @@ app.use((error, req, res, next) => {
 
 const startServer = async () => {
   try {
-    // Check required environment variables
+    const requiredVariables = [
+      "MONGO_URI",
+      "JWT_SECRET",
+      "ADMIN_USERNAME",
+      "ADMIN_PASSWORD_HASH",
+    ];
 
-    if (!process.env.MONGO_URI) {
-      throw new Error(
-        "MONGO_URI is missing."
-      );
-    }
-
-    if (!process.env.JWT_SECRET) {
-      throw new Error(
-        "JWT_SECRET is missing."
-      );
-    }
-
-    if (!process.env.ADMIN_USERNAME) {
-      throw new Error(
-        "ADMIN_USERNAME is missing."
-      );
-    }
-
-    if (!process.env.ADMIN_PASSWORD_HASH) {
-      throw new Error(
-        "ADMIN_PASSWORD_HASH is missing."
-      );
+    for (const variable of requiredVariables) {
+      if (!process.env[variable]) {
+        throw new Error(`${variable} is missing.`);
+      }
     }
 
     // Connect MongoDB
@@ -207,17 +181,13 @@ const startServer = async () => {
         `Environment: ${process.env.NODE_ENV || "development"}`
       );
       console.log(
-        `Health: http://localhost:${PORT}/api/health`
+        `Allowed Origins: ${allowedOrigins.join(", ")}`
       );
+      console.log("Health: /api/health");
       console.log("----------------------------------");
     });
-
   } catch (error) {
-    console.error(
-      "Server Startup Error:",
-      error.message
-    );
-
+    console.error("Server Startup Error:", error.message);
     process.exit(1);
   }
 };

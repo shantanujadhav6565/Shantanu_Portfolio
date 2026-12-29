@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -22,7 +21,15 @@ import {
 
 import "../styles/adminDashboard.css";
 
-const API_URL = "http://localhost:3000/api";
+// =====================================
+// BACKEND API URL
+// =====================================
+
+const API_URL = `${import.meta.env.VITE_API_URL}/api`;
+
+// =====================================
+// ADMIN DASHBOARD
+// =====================================
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -45,12 +52,18 @@ function AdminDashboard() {
   const [success, setSuccess] = useState("");
   const [filter, setFilter] = useState("all");
 
+  // =====================================
   // REPLY STATES
+  // =====================================
+
   const [replyMessageId, setReplyMessageId] = useState(null);
   const [replyText, setReplyText] = useState("");
   const [replyLoading, setReplyLoading] = useState(false);
 
+  // =====================================
   // THEME
+  // =====================================
+
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("adminTheme") || "dark";
   });
@@ -66,7 +79,10 @@ function AdminDashboard() {
     });
   };
 
+  // =====================================
   // FETCH MESSAGES
+  // =====================================
+
   const fetchMessages = useCallback(async () => {
     try {
       setError("");
@@ -115,16 +131,24 @@ function AdminDashboard() {
       setError(
         err.message || "Something went wrong while loading messages."
       );
+
       return false;
     }
   }, [navigate]);
 
+  // =====================================
   // AUTHENTICATION
+  // =====================================
+
   useEffect(() => {
     let active = true;
 
     const initializeDashboard = async () => {
       try {
+        if (!import.meta.env.VITE_API_URL) {
+          throw new Error("Backend API URL is missing.");
+        }
+
         const response = await fetch(
           `${API_URL}/admin/me`,
           {
@@ -144,9 +168,11 @@ function AdminDashboard() {
           setAdmin(data.admin || data);
           await fetchMessages();
         }
-      } catch {
+      } catch (error) {
         if (active) {
-          setError("Unable to connect to the server.");
+          setError(
+            error.message || "Unable to connect to the server."
+          );
         }
       } finally {
         if (active) {
@@ -162,14 +188,22 @@ function AdminDashboard() {
     };
   }, [navigate, fetchMessages]);
 
+  // =====================================
   // FILTER MESSAGES
+  // =====================================
+
   const filteredMessages = messages.filter((message) => {
     if (filter === "unread") return !message.isRead;
+
     if (filter === "read") return message.isRead;
+
     return true;
   });
 
+  // =====================================
   // MARK READ / UNREAD
+  // =====================================
+
   const handleToggleRead = async (message) => {
     try {
       setActionId(message._id);
@@ -180,10 +214,13 @@ function AdminDashboard() {
         `${API_URL}/admin/messages/${message._id}`,
         {
           method: "PATCH",
+
           headers: {
             "Content-Type": "application/json",
           },
+
           credentials: "include",
+
           body: JSON.stringify({
             isRead: !message.isRead,
           }),
@@ -212,7 +249,10 @@ function AdminDashboard() {
     }
   };
 
+  // =====================================
   // SEND REPLY
+  // =====================================
+
   const handleSendReply = async (message) => {
     if (!replyText.trim()) {
       setError("Please write a reply first.");
@@ -233,10 +273,13 @@ function AdminDashboard() {
         `${API_URL}/admin/messages/${message._id}/reply`,
         {
           method: "POST",
+
           headers: {
             "Content-Type": "application/json",
           },
+
           credentials: "include",
+
           body: JSON.stringify({
             reply: replyText.trim(),
           }),
@@ -266,7 +309,10 @@ function AdminDashboard() {
     }
   };
 
+  // =====================================
   // DELETE MESSAGE
+  // =====================================
+
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this message?"
@@ -305,7 +351,10 @@ function AdminDashboard() {
     }
   };
 
+  // =====================================
   // REFRESH
+  // =====================================
+
   const handleRefresh = async () => {
     setRefreshLoading(true);
     setSuccess("");
@@ -315,7 +364,10 @@ function AdminDashboard() {
     setRefreshLoading(false);
   };
 
+  // =====================================
   // LOGOUT
+  // =====================================
+
   const handleLogout = async () => {
     try {
       setLogoutLoading(true);
@@ -344,7 +396,10 @@ function AdminDashboard() {
     }
   };
 
+  // =====================================
   // DATE FORMAT
+  // =====================================
+
   const formatDate = (date) => {
     if (!date) return "Date unavailable";
 
@@ -357,20 +412,29 @@ function AdminDashboard() {
     });
   };
 
+  // =====================================
   // LOADING SCREEN
+  // =====================================
+
   if (loading) {
     return (
       <div className={`admin-loading-page ${theme}-theme`}>
         <div className="admin-loader"></div>
+
         <p>Loading Admin Dashboard...</p>
       </div>
     );
   }
 
+  // =====================================
+  // MAIN JSX
+  // =====================================
+
   return (
     <section className={`admin-dashboard ${theme}-theme`}>
 
       {/* SIDEBAR */}
+
       <aside className="admin-sidebar">
 
         <div className="admin-brand">
@@ -399,6 +463,7 @@ function AdminDashboard() {
         </button>
 
         {/* SIDEBAR BOTTOM */}
+
         <div className="admin-sidebar-bottom">
 
           <div className="admin-profile">
@@ -419,6 +484,7 @@ function AdminDashboard() {
             type="button"
           >
             <FiLogOut />
+
             {logoutLoading ? "Logging out..." : "Logout"}
           </button>
 
@@ -435,9 +501,11 @@ function AdminDashboard() {
       </aside>
 
       {/* MAIN CONTENT */}
+
       <main className="admin-main">
 
         {/* TOPBAR */}
+
         <header className="admin-topbar">
 
           <div className="admin-heading">
@@ -460,6 +528,7 @@ function AdminDashboard() {
               type="button"
             >
               {theme === "dark" ? <FiSun /> : <FiMoon />}
+
               {theme === "dark" ? "Light Mode" : "Dark Mode"}
             </button>
 
@@ -480,6 +549,7 @@ function AdminDashboard() {
         </header>
 
         {/* ALERTS */}
+
         {error && (
           <div className="admin-alert error">
             <FiAlertCircle />
@@ -495,6 +565,7 @@ function AdminDashboard() {
         )}
 
         {/* STATISTICS */}
+
         <section className="admin-stats">
 
           <div className="admin-stat-card total-card">
@@ -502,10 +573,12 @@ function AdminDashboard() {
               <div className="admin-stat-icon blue">
                 <FiInbox />
               </div>
+
               <span>Total Messages</span>
             </div>
 
             <h2>{stats.total}</h2>
+
             <p>Total contact messages received</p>
           </div>
 
@@ -514,10 +587,12 @@ function AdminDashboard() {
               <div className="admin-stat-icon orange">
                 <FiMail />
               </div>
+
               <span>Unread Messages</span>
             </div>
 
             <h2>{stats.unread}</h2>
+
             <p>Messages waiting for your attention</p>
           </div>
 
@@ -526,16 +601,19 @@ function AdminDashboard() {
               <div className="admin-stat-icon green">
                 <FiCheckCircle />
               </div>
+
               <span>Read Messages</span>
             </div>
 
             <h2>{stats.read}</h2>
+
             <p>Messages already reviewed</p>
           </div>
 
         </section>
 
         {/* MESSAGES SECTION */}
+
         <section className="admin-messages-section">
 
           <div className="admin-messages-header">
@@ -553,6 +631,7 @@ function AdminDashboard() {
             </div>
 
             {/* FILTERS */}
+
             <div className="admin-filter">
 
               <button
@@ -583,6 +662,7 @@ function AdminDashboard() {
           </div>
 
           {/* MESSAGE CARDS */}
+
           {filteredMessages.length === 0 ? (
 
             <div className="admin-empty">
@@ -613,6 +693,7 @@ function AdminDashboard() {
                 >
 
                   {/* CARD HEADER */}
+
                   <div className="admin-message-top">
 
                     <div className="admin-message-user">
@@ -642,6 +723,7 @@ function AdminDashboard() {
                   </div>
 
                   {/* MESSAGE BODY */}
+
                   <div className="admin-message-content">
 
                     <div className="admin-message-label">
@@ -654,12 +736,14 @@ function AdminDashboard() {
                   </div>
 
                   {/* DATE */}
+
                   <div className="admin-message-date">
                     <FiClock />
                     {formatDate(message.createdAt)}
                   </div>
 
                   {/* REPLY HISTORY */}
+
                   {message.replies?.length > 0 && (
                     <div className="admin-reply-history">
 
@@ -685,6 +769,7 @@ function AdminDashboard() {
                   )}
 
                   {/* REPLY FORM */}
+
                   {replyMessageId === message._id && (
 
                     <div className="admin-reply-box">
@@ -730,6 +815,7 @@ function AdminDashboard() {
                           disabled={replyLoading || !replyText.trim()}
                         >
                           <FiSend />
+
                           {replyLoading ? "Sending..." : "Send Reply"}
                         </button>
 
@@ -739,6 +825,7 @@ function AdminDashboard() {
                   )}
 
                   {/* ACTIONS */}
+
                   <div className="admin-message-actions">
 
                     <button
@@ -802,6 +889,7 @@ function AdminDashboard() {
         </section>
 
         {/* FOOTER */}
+
         <footer className="admin-dashboard-footer">
           <p>
             Designed & Built with <span>♥</span> by Shantanu Jadhav
@@ -809,7 +897,6 @@ function AdminDashboard() {
         </footer>
 
       </main>
-
     </section>
   );
 }
