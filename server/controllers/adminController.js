@@ -1,14 +1,23 @@
-
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Message from "../models/Message.js";
 import { sendReplyEmail } from "../utils/sendEmail.js";
 
+// COOKIE CONFIGURATION
 const cookieOptions = () => ({
   httpOnly: true,
+
+  // HTTPS required in production
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+
+  // Cross-site cookie for Vercel + Render
+  sameSite:
+    process.env.NODE_ENV === "production"
+      ? "none"
+      : "lax",
+
   path: "/",
+
   maxAge: 24 * 60 * 60 * 1000,
 });
 
@@ -65,6 +74,7 @@ export const adminLogin = async (req, res) => {
         username: process.env.ADMIN_USERNAME,
       },
     });
+
   } catch (error) {
     console.error("Admin Login Error:", error);
 
@@ -127,6 +137,7 @@ export const getMessages = async (req, res) => {
       },
       messages,
     });
+
   } catch (error) {
     console.error("Get Messages Error:", error);
 
@@ -167,6 +178,7 @@ export const updateMessageStatus = async (req, res) => {
       message: "Message status updated.",
       data: message,
     });
+
   } catch (error) {
     const badId = error.name === "CastError";
 
@@ -204,14 +216,14 @@ export const replyToMessage = async (req, res) => {
       });
     }
 
-    // Send email to visitor
+    // SEND EMAIL TO VISITOR
     await sendReplyEmail({
       name: message.name,
       email: message.email,
       reply: reply.trim(),
     });
 
-    // Save reply in MongoDB
+    // SAVE REPLY IN MONGODB
     message.replies.push({
       message: reply.trim(),
       sentAt: new Date(),
@@ -226,6 +238,7 @@ export const replyToMessage = async (req, res) => {
       message: "Reply sent successfully.",
       data: message,
     });
+
   } catch (error) {
     console.error("Reply Error:", error);
 
@@ -239,7 +252,9 @@ export const replyToMessage = async (req, res) => {
 // DELETE MESSAGE
 export const deleteMessage = async (req, res) => {
   try {
-    const message = await Message.findByIdAndDelete(req.params.id);
+    const message = await Message.findByIdAndDelete(
+      req.params.id
+    );
 
     if (!message) {
       return res.status(404).json({
@@ -252,6 +267,7 @@ export const deleteMessage = async (req, res) => {
       success: true,
       message: "Message deleted successfully.",
     });
+
   } catch (error) {
     const badId = error.name === "CastError";
 

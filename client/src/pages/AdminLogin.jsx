@@ -12,6 +12,8 @@ import {
 function AdminLogin() {
   const navigate = useNavigate();
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -28,8 +30,12 @@ function AdminLogin() {
     setError("");
 
     try {
+      if (!API_URL) {
+        throw new Error("Server configuration is missing.");
+      }
+
       const response = await fetch(
-        "http://localhost:3000/api/admin/login",
+        `${API_URL}/api/admin/login`,
         {
           method: "POST",
           headers: {
@@ -43,7 +49,7 @@ function AdminLogin() {
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(
@@ -56,7 +62,9 @@ function AdminLogin() {
 
     } catch (err) {
       setError(
-        err.message || "Login failed. Please try again."
+        err.message === "Failed to fetch"
+          ? "Unable to connect to the server. Please try again later."
+          : err.message || "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -65,11 +73,11 @@ function AdminLogin() {
 
   return (
     <section className="admin-login-page">
-
       <div className="admin-login-card">
 
         <Link to="/" className="back-home">
-          <FiArrowLeft /> Back to Portfolio
+          <FiArrowLeft />
+          Back to Portfolio
         </Link>
 
         <div className="admin-icon">
@@ -84,12 +92,15 @@ function AdminLogin() {
 
         <form onSubmit={handleLogin}>
 
-          <label>Username</label>
+          <label htmlFor="admin-username">
+            Username
+          </label>
 
           <div className="admin-input">
             <FiUser />
 
             <input
+              id="admin-username"
               type="text"
               placeholder="Enter username"
               value={username}
@@ -99,15 +110,19 @@ function AdminLogin() {
               }}
               autoComplete="username"
               required
+              disabled={loading}
             />
           </div>
 
-          <label>Password</label>
+          <label htmlFor="admin-password">
+            Password
+          </label>
 
           <div className="admin-input">
             <FiLock />
 
             <input
+              id="admin-password"
               type={showPassword ? "text" : "password"}
               placeholder="Enter password"
               value={password}
@@ -117,12 +132,15 @@ function AdminLogin() {
               }}
               autoComplete="current-password"
               required
+              disabled={loading}
             />
 
             <button
               type="button"
               className="password-toggle"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={() => setShowPassword((prev) => !prev)}
+              disabled={loading}
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -154,11 +172,11 @@ function AdminLogin() {
         </form>
 
         <p className="admin-security">
-          <FiShield /> Protected Administrator Access
+          <FiShield />
+          Protected Administrator Access
         </p>
 
       </div>
-
     </section>
   );
 }
