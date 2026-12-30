@@ -1,135 +1,227 @@
-# 👨‍💻 Shantanu Jadhav — Full Stack Developer Portfolio
+# 👨‍💻 Shantanu Jadhav — Developer Portfolio
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Portfolio-Full%20Stack%20Developer-blue?style=for-the-badge" alt="Portfolio">
-  <img src="https://img.shields.io/badge/Frontend-React%20%7C%20Vite-61DAFB?style=for-the-badge" alt="Frontend">
-  <img src="https://img.shields.io/badge/Backend-Node.js%20%7C%20Express.js-green?style=for-the-badge" alt="Backend">
-  <img src="https://img.shields.io/badge/Database-MongoDB%20Atlas-brightgreen?style=for-the-badge" alt="Database">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/CSS3-Custom%20Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
 </p>
 
 <p align="center">
-  A modern, responsive and full-stack developer portfolio built using React, Node.js, Express.js and MongoDB.
+  A personal developer portfolio designed and developed to showcase my skills, projects, education, and journey as a Computer Science Engineering student.
 </p>
 
 <p align="center">
+  <a href="https://shantanu-portfolio-6565.vercel.app/">🌐 Live Portfolio</a> •
   <a href="https://github.com/shantanujadhav6565">GitHub</a> •
   <a href="https://www.linkedin.com/in/shantanu-jadhav-137634310/">LinkedIn</a>
 </p>
 
 ---
 
-## 🚀 About The Project
+## 🚀 About the Project
 
-This is my personal **Full Stack Developer Portfolio Website**, developed to showcase my technical skills, projects, education and professional profile.
+This is my personal developer portfolio — built from scratch to present my work, technical skills, and development journey in one place.
 
-The website features a modern and responsive user interface along with a functional backend. Visitors can contact me through the contact form, and submitted messages are stored in MongoDB Atlas.
+Instead of using a ready-made portfolio template, I developed the frontend using **React, Vite, and custom CSS**, with animated interactions and a responsive layout.
 
-An authenticated admin dashboard allows me to manage received messages and reply directly to visitors through email.
+The goal is simple: make it easy for recruiters, developers, and collaborators to explore my work and connect with me.
 
-### ✨ Key Features
+## ✨ Highlights
 
-- 🎨 Modern and professional UI
-- 📱 Responsive design
-- 👨‍💻 Developer profile and About section
-- 🛠️ Technical skills showcase
-- 🚀 Projects showcase
-- 🎓 Education section
-- 📩 Functional contact form
-- 🗄️ MongoDB Atlas integration
-- 🔐 Secure admin authentication
-- 📥 Admin message management
-- 👁️ Read / Unread message status
-- 🗑️ Delete messages
-- 💬 Reply to visitors through email
-- 📜 Reply history management
-- 🌙 Dark / Light theme
-- ⚡ REST API integration
+- 🎨 Modern, clean, and professional interface
+- 📱 Responsive layout for desktop, tablet, and mobile
+- ⚡ Fast frontend powered by React and Vite
+- 🎬 Smooth scroll-based animations using Framer Motion
+- 🧑‍💻 Personal introduction and developer profile
+- 🛠️ Categorized technical skills showcase
+- 🚀 Featured projects with technologies and key features
+- 🎓 Academic background and education section
+- 📄 Resume download functionality
+- 📧 Direct email contact through email links
+- 💬 WhatsApp direct messaging
+- 🌐 GitHub, LinkedIn, and social profile links
+- 🧭 Interactive navigation with mobile menu
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-
-| Technology | Usage |
+| Technology | Purpose |
 |---|---|
-| React.js | Component-based UI |
-| Vite | Frontend development and build tool |
-| JavaScript | Application logic |
+| React 19 | Component-based frontend development |
+| Vite 8 | Fast development server and production build |
+| JavaScript (ES6+) | Application logic |
 | HTML5 | Website structure |
 | CSS3 | Custom styling and responsive layouts |
-| React Router | Client-side routing |
-| Framer Motion | Animations |
-| React Icons | UI icons |
-| Axios | API communication |
-
-### Backend
-
-| Technology | Usage |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js | Backend framework |
-| MongoDB | Database |
-| Mongoose | MongoDB object modeling |
-| JWT | Admin authentication |
-| bcryptjs | Password hashing |
-| Nodemailer | Email notifications and replies |
-| dotenv | Environment configuration |
-| CORS | Cross-origin communication |
-
-### Tools & Services
-
-| Tool | Usage |
-|---|---|
-| MongoDB Atlas | Cloud database |
-| Git | Version control |
-| GitHub | Source code management |
-| VS Code | Development environment |
-| Postman | API testing |
+| Framer Motion | UI animations and transitions |
+| React Icons | Interface icons |
+| Git & GitHub | Version control and source code management |
+| Vercel | Frontend deployment |
 
 ---
 
-## 📂 Project Structure
+## 💼 Featured Projects
+
+### 01. StayNest
+
+**Full Stack Accommodation Listing Platform**
+
+A web application where users can explore accommodation listings, create their own listings, and manage properties.
+
+**Technologies:** Node.js · Express.js · MongoDB · Mongoose · EJS · Bootstrap
+
+**Key Features**
+- User authentication and authorization
+- Create, read, update, and delete listings
+- Image upload and cloud image management
+- Session-based access control
+- Responsive user interface
+
+🔗 [Live Demo](https://staynest-34ll.onrender.com/listings)  
+💻 [Source Code](https://github.com/shantanujadhav6565/StayNest)
+
+---
+
+### 02. VeloCity
+
+**Smart Public Transportation Application — In Development**
+
+A passenger transportation application inspired by PMPML services, designed to make public transport more accessible and convenient.
+
+**Technologies:** React.js · Node.js · Express.js · MongoDB · Leaflet Maps · REST APIs
+
+**Planned Features**
+- Bus route search and route information
+- Nearby bus stops
+- Live bus tracking and arrival prediction
+- Digital ticket booking with QR codes
+- Passenger, Admin, Driver, and Conductor roles
+- Crowd and boarding management
+
+💻 [Source Code](https://github.com/shantanujadhav6565/VeloCity-Passenger)
+
+<sub>Status: Currently under development as a college major project.</sub>
+
+---
+
+## 📂 Portfolio Sections
+
+| Section | What it showcases |
+|---|---|
+| Home | Introduction, developer role, and resume |
+| Skills | Programming languages, web technologies, backend, and tools |
+| Projects | Featured projects, technologies, and source code |
+| About | Personal introduction and academic background |
+| Contact | Email, Gmail browser, and WhatsApp options |
+| Footer | Quick navigation, social links, and resume access |
+
+---
+
+## 🖥️ Run Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shantanujadhav6565/Shantanu_Portfolio.git
+```
+
+### 2. Navigate to the Frontend
+
+```bash
+cd Shantanu_Portfolio/client
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal, usually:
 
 ```text
-Shantanu-Portfolio/
+http://localhost:5173
+```
+
+### 5. Create a Production Build
+
+```bash
+npm run build
+```
+
+### 6. Preview the Production Build
+
+```bash
+npm run preview
+```
+
+The production-ready files are generated inside the `dist/` directory.
+
+---
+
+## 🌐 Deployment
+
+The portfolio frontend is deployed using **Vercel**.
+
+### Vercel Configuration
+
+| Setting | Value |
+|---|---|
+| Framework Preset | Vite |
+| Root Directory | `client` |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+The frontend can be deployed as a static website. Its direct email and WhatsApp links do not require a database or backend server.
+
+---
+
+## 📁 Project Structure
+
+```text
+Shantanu_Portfolio/
 │
 ├── client/
 │   ├── public/
 │   │   ├── images/
+│   │   │   ├── profile.png
+│   │   │   ├── VU.jpg
+│   │   │   ├── staynest-preview.png
+│   │   │   └── velocity-preview.png
+│   │   │
 │   │   ├── resume/
-│   │   └── favicon.svg
+│   │   │   └── resume.pdf
+│   │   │
+│   │   ├── favicon.svg
+│   │   └── icons.svg
 │   │
 │   ├── src/
-│   │   ├── assets/
-│   │   │
 │   │   ├── components/
 │   │   │   ├── Navbar.jsx
 │   │   │   └── Footer.jsx
 │   │   │
-│   │   ├── pages/
-│   │   │   ├── AdminLogin.jsx
-│   │   │   └── AdminDashboard.jsx
-│   │   │
 │   │   ├── sections/
 │   │   │   ├── Hero.jsx
-│   │   │   ├── About.jsx
 │   │   │   ├── Skills.jsx
 │   │   │   ├── Projects.jsx
+│   │   │   ├── About.jsx
 │   │   │   └── Contact.jsx
 │   │   │
 │   │   ├── styles/
-│   │   │   ├── about.css
-│   │   │   ├── adminDashboard.css
-│   │   │   ├── contact.css
-│   │   │   ├── footer.css
-│   │   │   ├── global.css
-│   │   │   ├── hero.css
-│   │   │   ├── navbar.css
-│   │   │   ├── projects.css
-│   │   │   ├── responsive.css
-│   │   │   └── skills.css
-│   │   │
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
@@ -138,351 +230,57 @@ Shantanu-Portfolio/
 │   ├── package.json
 │   └── vite.config.js
 │
-├── server/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   ├── adminController.js
-│   │   └── contactController.js
-│   │
-│   ├── middleware/
-│   │   └── adminAuth.js
-│   │
-│   ├── models/
-│   │   └── Message.js
-│   │
-│   ├── routes/
-│   │   ├── adminRoutes.js
-│   │   └── contactRoutes.js
-│   │
-│   ├── utils/
-│   │   └── sendEmail.js
-│   │
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
-├── .gitignore
 ├── README.md
-└── Portfolio_Full_Code.txt
+└── .gitignore
 ```
 
----
-
-## 📩 Contact Form
-
-The portfolio includes a functional contact form that allows visitors to send messages directly through the website.
-
-### Contact Form Workflow
-
-```text
-Visitor
-   |
-   v
-React Contact Form
-   |
-   v
-Express.js REST API
-   |
-   v
-Contact Controller
-   |
-   v
-MongoDB Atlas
-   |
-   v
-Admin Dashboard
-```
-
-### Contact Form Features
-
-- Collects visitor name, email and message.
-- Validates submitted information.
-- Stores messages in MongoDB Atlas.
-- Sends an email notification to the portfolio owner.
-
----
-
-## 🔐 Admin Dashboard
-
-The admin dashboard provides a centralized interface for managing visitor messages.
-
-### Admin Features
-
-- Secure admin login
-- JWT-based authentication
-- Protected admin routes
-- View all received messages
-- View unread and read messages
-- Mark messages as read or unread
-- Delete messages
-- Refresh message list
-- Dark / Light theme
-- Logout functionality
-
-### 💬 Email Reply Functionality
-
-The admin can reply directly to visitors from the dashboard.
-
-**Reply Workflow:**
-
-```text
-Visitor Sends Message
-        |
-        v
-Message Saved in MongoDB
-        |
-        v
-Admin Opens Dashboard
-        |
-        v
-Admin Reads Message
-        |
-        v
-Admin Writes Reply
-        |
-        v
-Nodemailer Sends Email
-        |
-        v
-Reply History Saved in MongoDB
-```
-
-Replies are associated with their original messages, allowing the admin to view previous reply history.
-
----
-
-## ⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/shantanujadhav6565/Shantanu-Portfolio.git
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd Shantanu-Portfolio
-```
-
-### 3. Backend Setup
-
-Navigate to the server folder:
-
-```bash
-cd server
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Create a `.env` file inside the `server/` directory.
-
-Configure the following environment variables:
-
-```env
-PORT=3000
-NODE_ENV=development
-
-CLIENT_URL=http://localhost:5173
-
-MONGO_URI=your_mongodb_connection_string
-
-ADMIN_USERNAME=your_admin_username
-ADMIN_PASSWORD_HASH=your_bcrypt_password_hash
-
-JWT_SECRET=your_secure_jwt_secret
-
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-
-SMTP_USER=your_gmail_address
-SMTP_PASS=your_gmail_app_password
-
-EMAIL_TO=your_notification_email
-```
-
-**Important:** Replace the placeholder values with your own credentials. Never upload your actual `.env` file to GitHub.
-
-Start the backend server:
-
-```bash
-npm run dev
-```
-
-Backend API:
-
-```text
-http://localhost:3000/api
-```
-
-### 4. Frontend Setup
-
-Open another terminal and navigate to the client folder:
-
-```bash
-cd client
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the Vite development server:
-
-```bash
-npm run dev
-```
-
-Frontend URL:
-
-```text
-http://localhost:5173
-```
-
-### 5. Open the Portfolio
-
-Visit the frontend URL in your browser:
-
-```text
-http://localhost:5173
-```
-
-Make sure both the frontend and backend servers are running.
-
----
-
-## 🗄️ Database Structure
-
-This project uses MongoDB Atlas to store contact messages.
-
-### Message Collection
-
-The message model contains information such as:
-
-| Field | Description |
-|---|---|
-| name | Visitor's name |
-| email | Visitor's email address |
-| message | Submitted message |
-| isRead | Read / unread status |
-| replies | Admin reply history |
-| createdAt | Message creation timestamp |
-| updatedAt | Last update timestamp |
-
-The database is managed using Mongoose models and controllers.
-
----
-
-## 🔒 Security
-
-Security measures implemented in the project include:
-
-- Password hashing using bcryptjs
-- JWT-based admin authentication
-- Protected admin API routes
-- HTTP-only authentication cookies
-- Login rate limiting
-- Environment variables for sensitive credentials
-- CORS configuration
-- Input validation
-
-**Important:** Never commit `.env`, database credentials, Gmail App Passwords or JWT secrets to GitHub.
-
----
-
-## 📸 Portfolio Sections
-
-The website includes the following sections:
-
-| Section | Description |
-|---|---|
-| Home | Introduction and developer profile |
-| About | Personal and academic introduction |
-| Skills | Technical skills |
-| Projects | Development projects |
-| Contact | Contact form |
-| Admin Login | Admin authentication |
-| Admin Dashboard | Message management and replies |
-
----
-
-## 🎯 Future Improvements
-
-- [ ] Deploy frontend and backend
-- [ ] Add advanced dashboard analytics
-- [ ] Improve contact form validation
-- [ ] Add message search and filtering
-- [ ] Add automated email templates
-- [ ] Improve accessibility
-- [ ] Add blog section
-- [ ] Add project filtering
-- [ ] Improve performance and SEO
+<sub>Note: The repository also contains files from an earlier backend implementation. The current deployed portfolio frontend runs from the `client/` directory.</sub>
 
 ---
 
 ## 📚 What I Learned
 
-Through this project, I gained practical experience with:
+Building this portfolio helped me gain practical experience in:
 
-- Building reusable React components
-- Creating responsive user interfaces
-- Managing React application state
-- Implementing client-side routing
-- Building REST APIs using Express.js
-- Connecting Node.js with MongoDB Atlas
-- Designing Mongoose schemas
-- Implementing CRUD operations
-- Building admin authentication
-- Protecting backend routes
-- Sending emails using Nodemailer
-- Managing environment variables
-- Integrating frontend and backend
-- Using Git and GitHub for version control
+- Developing reusable React components
+- Structuring a frontend application
+- Building responsive layouts using custom CSS
+- Creating animations with Framer Motion
+- Managing assets and public files
+- Implementing navigation and interactive UI elements
+- Integrating direct email and WhatsApp links
+- Creating production builds with Vite
+- Deploying a frontend application using Vercel
+- Managing projects using Git and GitHub
 
 ---
 
-## 👨‍💻 About the Developer
+## 👨‍🎓 About Me
 
-### Shantanu Jadhav
+**Shantanu Jadhav**
 
-**B.Tech Computer Science & Engineering Student**
+B.Tech — Computer Science & Engineering  
+Vishwakarma University, Pune, Maharashtra, India
 
-Vishwakarma University, Pune
+I'm passionate about Full Stack Development, Data Structures & Algorithms, and building practical applications that solve real-world problems.
 
-Interested in:
-
-- Full Stack Web Development
-- MERN Stack Development
-- Data Structures and Algorithms
-- Software Engineering
-- Backend Development
-- Database Management
-- Artificial Intelligence
+Currently focused on improving my development skills, building projects, and preparing for software engineering opportunities.
 
 ### Connect With Me
 
-- **GitHub:** [shantanujadhav6565](https://github.com/shantanujadhav6565)
-- **LinkedIn:** [Shantanu Jadhav](https://www.linkedin.com/in/shantanu-jadhav-137634310/)
+- 📧 Email: [shantanujadhav283@gmail.com](mailto:shantanujadhav283@gmail.com)
+- 💻 GitHub: [shantanujadhav6565](https://github.com/shantanujadhav6565)
+- 🔗 LinkedIn: [Shantanu Jadhav](https://www.linkedin.com/in/shantanu-jadhav-137634310/)
+- 📸 Instagram: [@shantanu_jadhav6565](https://www.instagram.com/shantanu_jadhav6565/)
 
 ---
 
 ## ⭐ Support
 
-If you find this project interesting, consider giving this repository a ⭐ on GitHub.
-
----
+If you find my work interesting, feel free to explore the repositories and leave a ⭐.
 
 <p align="center">
-  Made with ❤️ by <strong>Shantanu Jadhav</strong>
+  <strong>Built with passion, consistency, and a love for learning.</strong>
+  <br />
+  Made by Shantanu Jadhav ❤️
 </p>
