@@ -1,10 +1,3 @@
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
-
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -14,10 +7,7 @@ import Projects from "./sections/Projects";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
 
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
-
-function Home() {
+function App() {
   return (
     <>
       <Navbar />
@@ -32,29 +22,6 @@ function Home() {
 
       <Footer />
     </>
-  );
-}
-
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        {/* Portfolio Home */}
-        <Route path="/" element={<Home />} />
-
-        {/* Admin Login */}
-        <Route
-          path="/admin/login"
-          element={<AdminLogin />}
-        />
-
-        {/* Admin Dashboard */}
-        <Route
-          path="/admin/dashboard"
-          element={<AdminDashboard />}
-        />
-      </Routes>
-    </BrowserRouter>
   );
 }
 
