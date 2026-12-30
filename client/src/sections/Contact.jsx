@@ -17,22 +17,22 @@ import "../styles/contact.css";
 const EMAIL = "shantanujadhav283@gmail.com";
 const WHATSAPP_NUMBER = "917887496565";
 
-// EMAIL DETAILS
+// EMAIL SUBJECT AND MESSAGE
 const SUBJECT = encodeURIComponent("Portfolio Contact");
 
 const EMAIL_MESSAGE = encodeURIComponent(
-  "Hello Shantanu, I visited your portfolio and would like to connect with you."
+  "Hello Shantanu,\n\nI visited your portfolio and would like to connect with you."
 );
 
-// GMAIL APP LINK
-const GMAIL_APP_LINK =
-  `googlegmail://co?to=${EMAIL}&subject=${SUBJECT}&body=${EMAIL_MESSAGE}`;
+// MOBILE DEFAULT EMAIL APP
+const EMAIL_APP_LINK =
+  `mailto:${EMAIL}?subject=${SUBJECT}&body=${EMAIL_MESSAGE}`;
 
-// GMAIL BROWSER LINK
-const GMAIL_WEB_LINK =
+// GMAIL BROWSER
+const GMAIL_BROWSER_LINK =
   `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${SUBJECT}&body=${EMAIL_MESSAGE}`;
 
-// WHATSAPP LINK
+// WHATSAPP
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hello Shantanu, I visited your portfolio and would like to connect with you."
 );
@@ -109,11 +109,11 @@ function Contact() {
           {/* RIGHT CONTENT */}
           <div className="contact-right">
 
-            {/* GMAIL APP */}
+            {/* MOBILE EMAIL APP */}
             <a
-              href={GMAIL_APP_LINK}
+              href={EMAIL_APP_LINK}
               className="contact-option email-option"
-              aria-label="Open Gmail App"
+              aria-label="Open default email app"
             >
               <div className="contact-option-icon">
                 <FiSmartphone />
@@ -124,9 +124,9 @@ function Contact() {
                   MOBILE EMAIL
                 </span>
 
-                <h4>Open Gmail App</h4>
+                <h4>Open Email App</h4>
 
-                <p>Send an email using Gmail App</p>
+                <p>Send email from your mobile</p>
               </div>
 
               <span className="contact-option-arrow">
@@ -136,11 +136,11 @@ function Contact() {
 
             {/* GMAIL BROWSER */}
             <a
-              href={GMAIL_WEB_LINK}
+              href={GMAIL_BROWSER_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="contact-option email-option"
-              aria-label="Open Gmail in Browser"
+              aria-label="Open Gmail in browser"
             >
               <div className="contact-option-icon">
                 <FiGlobe />
@@ -151,7 +151,7 @@ function Contact() {
                   WEB EMAIL
                 </span>
 
-                <h4>Gmail in Browser</h4>
+                <h4>Gmail Browser</h4>
 
                 <p>{EMAIL}</p>
               </div>
@@ -167,7 +167,7 @@ function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="contact-option whatsapp-option"
-              aria-label="Open WhatsApp chat with Shantanu"
+              aria-label="Open WhatsApp chat"
             >
               <div className="contact-option-icon">
                 <FiMessageCircle />
