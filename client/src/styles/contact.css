@@ -30,7 +30,7 @@
   margin: 0 auto;
 }
 
-/* Background decoration */
+/* BACKGROUND DECORATION */
 
 .contact-section::before,
 .contact-section::after {
@@ -328,7 +328,9 @@
   transform: translate(2px, -2px);
 }
 
-/* WhatsApp option */
+/* =========================================
+   WHATSAPP OPTION
+========================================= */
 
 .whatsapp-option:hover {
   border-color: rgba(64, 220, 145, 0.45);
@@ -353,13 +355,6 @@
 .whatsapp-option:hover .contact-option-arrow {
   color: #07150f;
   background: #48dda0;
-}
-
-/* Disabled WhatsApp */
-
-.contact-option-disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
 }
 
 /* =========================================
@@ -481,6 +476,7 @@
 
   .contact-right {
     max-width: 600px;
+    width: 100%;
   }
 }
 
